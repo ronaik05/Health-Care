@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PawsOfHope — Animal Rescue & Adoption</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --accent:#2f855a;
+      --accent-2:#2c7a7b;
+      --muted:#6b7280;
+      --bg:#f7f8fa;
+      --card:#ffffff;
+      --radius:12px;
+      font-family: 'Nunito', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:#111;line-height:1.5}
+    header{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff;padding:2.2rem 1rem;text-align:center}
+    header h1{margin:0;font-size:1.9rem}
+    header p{margin:.4rem 0 0;font-weight:300}
+
+    nav{display:flex;gap:8px;justify-content:center;padding:.6rem;flex-wrap:wrap;background:#fff;box-shadow:0 2px 6px rgba(15,23,42,0.06)}
+    nav a{color:var(--accent-2);text-decoration:none;font-weight:700;padding:.4rem .7rem;border-radius:8px}
+    nav a:hover{background:rgba(44,122,123,0.08)}
+
+    .container{max-width:1100px;margin:2rem auto;padding:0 1rem}
+
+    .hero{
+      display:grid;grid-template-columns:1fr;gap:1rem;align-items:center;
+      background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.4));
+      padding:1.6rem;border-radius:var(--radius)
+    }
+    .hero-inner{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+    .hero h2{margin:0;font-size:1.5rem}
+    .cta{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem}
+    .btn{background:var(--accent);color:#fff;padding:.6rem 1rem;border-radius:8px;border:0;cursor:pointer;font-weight:700}
+    .btn.secondary{background:#fff;color:var(--accent-2);border:1px solid rgba(44,122,123,0.12)}
+    .pill{background:var(--card);padding:.3rem .5rem;border-radius:999px;font-size:.85rem;color:var(--muted);border:1px solid rgba(15,23,42,0.04)}
+
+    /* Pets grid */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:1rem}
+    .card{background:var(--card);padding:0;border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(17,24,39,0.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:180px;object-fit:cover}
+    .card .card-body{padding:1rem;flex:1;display:flex;flex-direction:column}
+    .meta{font-size:.9rem;color:var(--muted);margin-bottom:.6rem}
+    .card h3{margin:.2rem 0 0;font-size:1.05rem}
+    .card p{flex:1;margin:.5rem 0 1rem;color:#333;font-size:.95rem}
+    .card .actions{display:flex;gap:.5rem}
+
+    /* Sections */
+    section h3{margin:0 0 .6rem;font-size:1.15rem}
+    .two-col{display:grid;grid-template-columns:1fr 360px;gap:1rem}
+    .panel{background:var(--card);padding:1rem;border-radius:12px;box-shadow:0 6px 18px rgba(17,24,39,0.04)}
+
+    form input, form textarea, .input, select{width:100%;padding:.6rem;border:1px solid #e6eef0;border-radius:8px;font-size:0.95rem}
+    form label{display:block;font-weight:600;margin:.4rem 0 .2rem}
+    .muted{color:var(--muted);font-size:.92rem}
+    footer{margin-top:2rem;padding:1rem;text-align:center;color:#fff;background:linear-gradient(90deg,var(--accent-2),var(--accent))}
+
+    /* Modal */
+    .modal{
+      position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.45);padding:1rem;z-index:50;
+    }
+    .modal.open{display:flex}
+    .modal .modal-card{width:100%;max-width:800px;background:var(--card);border-radius:12px;overflow:hidden}
+    .modal .modal-grid{display:grid;grid-template-columns:1fr 1fr}
+    .modal img{width:100%;height:100%;object-fit:cover}
+    .modal .modal-body{padding:1rem}
+
+    /* small screens */
+    @media (max-width:880px){
+      .two-col{grid-template-columns:1fr}
+      .modal .modal-grid{grid-template-columns:1fr}
+      .hero{padding:1rem}
+    }
+    /* utility */
+    .gap{height:1rem}
+    .center{text-align:center}
+    .badge{display:inline-block;background:rgba(47,133,90,0.12);color:var(--accent);padding:.25rem .5rem;border-radius:6px;font-weight:700;font-size:.85rem}
+    .small{font-size:.9rem;color:var(--muted)}
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>PawsOfHope</h1>
+  <p>Rescue • Rehabilitate • Rehome — Find a friend and change a life.</p>
+</header>
+
+<nav>
+  <a href="#adopt">Adopt</a>
+  <a href="#lostfound">Lost &amp; Found</a>
+  <a href="#volunteer">Volunteer</a>
+  <a href="#donate">Donate</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main class="container">
+
+  <section class="hero" id="hero">
+    <div class="hero-inner">
+      <div style="flex:1;min-width:240px">
+        <h2>Give a second chance — adopt, foster, volunteer.</h2>
+        <p class="small">PawsOfHope is a community-driven animal rescue platform connecting loving homes to rescued animals. Browse adoptable pets, report a lost/found animal, or join our volunteer family.</p>
+        <div class="cta">
+          <button class="btn" onclick="scrollToSection('adopt')">View Adoptable Pets</button>
+          <button class="btn secondary" onclick="scrollToSection('volunteer')">Join as Volunteer</button>
+          <span class="pill">Open: Every Saturday • 9AM–1PM</span>
+        </div>
+      </div>
+      <div style="width:320px;text-align:center;min-width:220px">
+        <img src="https://cdn.pixabay.com/photo/2017/09/25/13/12/dog-2785074_640.jpg" alt="happy dog" style="width:100%;border-radius:12px;box-shadow:0 10px 30px rgba(15,23,42,0.08)">
+      </div>
+    </div>
+  </section>
+
+  <!-- Adoptable Pets -->
+  <section id="adopt" style="margin-top:1.6rem">
+    <h3>Adoptable Pets</h3>
+    <p class="muted">Click a pet to view details and submit an adoption request. All animals are vaccinated & medically checked.</p>
+
+    <div class="grid" id="petsGrid" aria-live="polite">
+      <!-- cards inserted by JS -->
+    </div>
+  </section>
+
+  <div class="gap"></div>
+
+  <section id="lostfound">
+    <h3>Lost & Found</h3>
+    <div class="two-col" style="margin-top:.8rem">
+      <div>
+        <div class="panel">
+          <h4>Report Lost or Found</h4>
+          <p class="small">Help reunite pets with their families. Fill in a short report and we will share it on our channels.</p>
+          <form id="lostFoundForm">
+            <label for="lf-type">Type</label>
+            <select id="lf-type" required>
+              <option value="lost">Lost</option>
+              <option value="found">Found</option>
+            </select>
+            <label for="lf-desc">Description (breed, color, location)</label>
+            <input id="lf-desc" placeholder="E.g., small brown dog with white paws, near MG Road" required>
+            <label for="lf-contact">Contact (phone or email)</label>
+            <input id="lf-contact" placeholder="phone or email" required>
+            <button class="btn" type="submit" style="margin-top:.6rem">Submit Report</button>
+          </form>
+        </div>
+
+        <div style="height:1rem"></div>
+
+        <div class="panel">
+          <h4>Recent Reports</h4>
+          <div id="reportsList" class="small muted">
+            <!-- reports injected by JS -->
+          </div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="panel">
+          <h4>Why Reunite?</h4>
+          <p class="small">Lost pets experience stress and danger. Reuniting them is the fastest way to restore their wellbeing — and saves shelter resources for animals without homes.</p>
+          <ul class="small muted">
+            <li>Share posts with photos</li>
+            <li>Check local shelters & vets</li>
+            <li>Put up posters near the last seen location</li>
+          </ul>
+        </div>
+
+        <div style="height:1rem"></div>
+
+        <div class="panel">
+          <h4>Emergency Helpline</h4>
+          <p style="margin:.2rem 0;font-weight:700">+91 98765 43210</p>
+          <p class="small">Available 9AM–6PM. For immediate rescue requests, call us.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <div class="gap"></div>
+
+  <section id="volunteer">
+    <h3>Volunteer with Us</h3>
+    <div class="two-col" style="margin-top:.8rem">
+      <div>
+        <div class="panel">
+          <h4>Join Our Volunteer Family</h4>
+          <p class="small">From shelter care to community outreach, volunteers make everything possible. No prior experience required — we provide training.</p>
+
+          <form id="volForm">
+            <label for="v-name">Full Name</label>
+            <input id="v-name" required placeholder="Your name">
+            <label for="v-email">Email</label>
+            <input id="v-email" type="email" required placeholder="you@example.com">
+            <label for="v-msg">Why do you want to volunteer?</label>
+            <textarea id="v-msg" rows="4" required placeholder="Tell us a bit..."></textarea>
+            <button class="btn" type="submit">Sign Up</button>
+          </form>
+        </div>
+      </div>
+
+      <aside>
+        <div class="panel">
+          <h4>Volunteer Roles</h4>
+          <ul class="small muted">
+            <li>Shelter Care & Feeding</li>
+            <li>Fostering & Transport</li>
+            <li>Event Organization</li>
+            <li>Fundraising & Social Media</li>
+          </ul>
+          <div style="height:1rem"></div>
+          <div class="center">
+            <div class="badge">Next Orientation: Sat, 29 Nov</div>
+            <p class="small" style="margin-top:.6rem">Attend orientation to get started.</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <div class="gap"></div>
+
+  <section id="donate">
+    <h3>Support Our Work</h3>
+    <div class="panel" style="display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap">
+      <div style="flex:1;min-width:220px">
+        <p class="small">Donations help us pay for medical care, vaccines, shelter maintenance, and transport. Even small monthly contributions make a big difference.</p>
+        <ul class="small muted">
+          <li>₹250 — Vaccination for one dog</li>
+          <li>₹500 — Deworming & medical supplies</li>
+          <li>₹1500 — Temporary foster care support</li>
+        </ul>
+      </div>
+      <div style="min-width:240px;text-align:center">
+        <button class="btn" onclick="alert('For demo: integrate your payment gateway here (Razorpay / Stripe).')">Donate Now</button>
+        <div class="small muted" style="margin-top:.6rem">Or bank transfer: PawsOfHope • A/C 123456789 • IFSC: INDB0001234</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="gap"></div>
+
+  <section id="contact">
+    <h3>Contact Us</h3>
+    <div class="panel" style="display:grid;grid-template-columns:1fr 300px;gap:1rem">
+      <div>
+        <form id="contactForm">
+          <label for="c-name">Your Name</label>
+          <input id="c-name" required>
+          <label for="c-email">Email</label>
+          <input id="c-email" type="email" required>
+          <label for="c-msg">Message</label>
+          <textarea id="c-msg" rows="4" required></textarea>
+          <button class="btn" type="submit" style="margin-top:.6rem">Send Message</button>
+        </form>
+      </div>
+      <aside>
+        <h4>Visit Us</h4>
+        <p class="small">PawsOfHope Shelter, MG Road, Bangalore<br>Mon–Sat • 9AM–5PM</p>
+        <div style="height:1rem"></div>
+        <h4>Follow</h4>
+        <p class="small">@PawsOfHope • facebook.com/PawsOfHope</p>
+      </aside>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div>PawsOfHope • Rescue & Adoption • Created by Rashmi N Rao</div>
+</footer>
+
+<!-- Modal for pet details -->
+<div id="modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal-card" role="document">
+    <div class="modal-grid">
+      <img id="modalImg" src="" alt="Pet image">
+      <div class="modal-body">
+        <h3 id="modalName"></h3>
+        <div class="meta" id="modalMeta"></div>
+        <p id="modalDesc"></p>
+        <div style="display:flex;gap:.5rem;margin-top:1rem">
+          <button class="btn" id="adoptBtn">Adopt</button>
+          <button class="btn secondary" onclick="closeModal()">Close</button>
+        </div>
+        <div id="adoptFormWrap" style="margin-top:1rem;display:none">
+          <h4>Adoption Request</h4>
+          <form id="adoptForm">
+            <label for="a-name">Full Name</label>
+            <input id="a-name" required>
+            <label for="a-contact">Phone / Email</label>
+            <input id="a-contact" required>
+            <label for="a-msg">Why do you want to adopt?</label>
+            <textarea id="a-msg" rows="3" required></textarea>
+            <button class="btn" type="submit" style="margin-top:.6rem">Send Request</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---------- Demo data ---------- */
+const pets = [
+  {
+    id: 'p1', name: 'Milo', species: 'Dog', age: '2 years', gender:'Male',
+    desc: 'Friendly Labrador mix rescued from roadside. Vaccinated & very playful with children.',
+    img: 'https://cdn.pixabay.com/photo/2017/09/25/13/12/dog-2785074_1280.jpg'
+  },
+  {
+    id: 'p2', name: 'Luna', species: 'Cat', age: '1 year', gender:'Female',
+    desc: 'Shy but affectionate indoor cat. Litter trained and good with quiet households.',
+    img: 'https://cdn.pixabay.com/photo/2017/11/09/21/41/cat-2934720_1280.jpg'
+  },
+  {
+    id: 'p3', name: 'Rocky', species: 'Dog', age: '3 years', gender:'Male',
+    desc: 'Energetic medium-sized dog, loves runs and training. Vaccinated and neutered.',
+    img: 'https://cdn.pixabay.com/photo/2016/02/13/12/26/dog-1194084_1280.jpg'
+  },
+  {
+    id: 'p4', name: 'Bella', species: 'Cat', age: '6 months', gender:'Female',
+    desc: 'Playful kitten rescued with siblings. Loves toys and lap naps.',
+    img: 'https://cdn.pixabay.com/photo/2017/02/20/18/03/cat-2083492_1280.jpg'
+  }
+];
+
+/* ---------- Helpers & Rendering ---------- */
+const petsGrid = document.getElementById('petsGrid');
+const reportsList = document.getElementById('reportsList');
+
+function renderPets(){
+  petsGrid.innerHTML = '';
+  pets.forEach(p => {
+    const card = document.createElement('div'); card.className = 'card';
+    card.innerHTML = `
+      <img src="${p.img}" alt="${p.name}">
+      <div class="card-body">
+        <div class="meta">${p.species} • ${p.age}</div>
+        <h3>${p.name}</h3>
+        <p>${p.desc.substring(0,100)}...</p>
+        <div class="actions">
+          <button class="btn" onclick="openModal('${p.id}')">View</button>
+          <button class="btn secondary" onclick="fosterAlert('${p.name}')">Foster</button>
+        </div>
+      </div>`;
+    petsGrid.appendChild(card);
+  });
+}
+
+function fosterAlert(name){
+  alert('Thanks! To foster ' + name + ', please email foster@pawsofhope.org or join as a volunteer.');
+}
+
+/* ---------- Modal ---------- */
+const modal = document.getElementById('modal');
+const modalImg = document.getElementById('modalImg');
+const modalName = document.getElementById('modalName');
+const modalDesc = document.getElementById('modalDesc');
+const modalMeta = document.getElementById('modalMeta');
+const adoptBtn = document.getElementById('adoptBtn');
+const adoptFormWrap = document.getElementById('adoptFormWrap');
+let currentPetId = null;
+
+function openModal(id){
+  const pet = pets.find(x => x.id === id);
+  if(!pet) return;
+  currentPetId = pet.id;
+  modalImg.src = pet.img;
+  modalImg.alt = pet.name;
+  modalName.textContent = pet.name;
+  modalDesc.textContent = pet.desc;
+  modalMeta.textContent = `${pet.species} • ${pet.age} • ${pet.gender}`;
+  adoptFormWrap.style.display = 'none';
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden','false');
+}
+
+function closeModal(){
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden','true');
+  currentPetId = null;
+}
+
+/* ---------- Forms and localStorage (demo) ---------- */
+function saveToStorage(key, value){
+  const arr = JSON.parse(localStorage.getItem(key) || '[]');
+  arr.unshift(value);
+  localStorage.setItem(key, JSON.stringify(arr.slice(0,50)));
+}
+
+document.getElementById('volForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const name = document.getElementById('v-name').value.trim();
+  const email = document.getElementById('v-email').value.trim();
+  const msg = document.getElementById('v-msg').value.trim();
+  saveToStorage('volunteers', {name,email,msg,ts:new Date().toISOString()});
+  e.target.reset();
+  alert('Thank you, ' + name + '! We received your volunteer sign-up. We will contact you soon.');
+});
+
+document.getElementById('lostFoundForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const type = document.getElementById('lf-type').value;
+  const desc = document.getElementById('lf-desc').value.trim();
+  const contact = document.getElementById('lf-contact').value.trim();
+  const report = {type,desc,contact,ts:new Date().toLocaleString()};
+  saveToStorage('reports', report);
+  e.target.reset();
+  loadReports();
+  alert('Report submitted. We will share it on our channels.');
+});
+
+function loadReports(){
+  const arr = JSON.parse(localStorage.getItem('reports') || '[]');
+  reportsList.innerHTML = '';
+  if(arr.length===0) reportsList.innerHTML = '<div class="small muted">No reports yet.</div>';
+  arr.slice(0,6).forEach(r=>{
+    const div = document.createElement('div');
+    div.style.marginBottom = '.6rem';
+    div.innerHTML = `<strong style="color:var(--accent)">${r.type.toUpperCase()}</strong> • <span class="small">${r.ts}</span><div class="small muted">${r.desc}</div><div class="small">Contact: ${r.contact}</div>`;
+    reportsList.appendChild(div);
+  });
+}
+
+/* Contact */
+document.getElementById('contactForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const name = document.getElementById('c-name').value.trim();
+  const email = document.getElementById('c-email').value.trim();
+  const msg = document.getElementById('c-msg').value.trim();
+  saveToStorage('messages', {name,email,msg,ts:new Date().toISOString()});
+  e.target.reset();
+  alert('Message sent. Thank you, ' + name + '!');
+});
+
+/* Adoption process */
+adoptBtn.addEventListener('click', ()=>{
+  adoptFormWrap.style.display = adoptFormWrap.style.display === 'none' ? 'block' : 'none';
+});
+
+document.getElementById('adoptForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const name = document.getElementById('a-name').value.trim();
+  const contact = document.getElementById('a-contact').value.trim();
+  const msg = document.getElementById('a-msg').value.trim();
+  saveToStorage('adoption_requests', {petId:currentPetId,name,contact,msg,ts:new Date().toISOString()});
+  e.target.reset();
+  adoptFormWrap.style.display = 'none';
+  alert('Adoption request sent! We will contact you for next steps.');
+  closeModal();
+});
+
+/* Basic utilities */
+function scrollToSection(id){
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+/* close modal when clicking outside */
+modal.addEventListener('click', (ev)=>{
+  if(ev.target === modal) closeModal();
+});
+
+/* render on load */
+renderPets();
+loadReports();
+
+/* Seed demo volunteer/adopt arrays if empty (optional) */
+if(!localStorage.getItem('volunteers')) localStorage.setItem('volunteers', JSON.stringify([]));
+if(!localStorage.getItem('adoption_requests')) localStorage.setItem('adoption_requests', JSON.stringify([]));
+
+</script>
+
+</body>
+</html>

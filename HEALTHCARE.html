@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RuralCareConnect | Bridging Healthcare Gaps</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #f1f8e9;
+      margin: 0;
+      color: #333;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+    nav {
+      background: linear-gradient(to right, #004d40, #2e7d32);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    nav h2 { color: #fff; font-size: 1.6em; margin: 0; }
+    nav ul { list-style: none; display: flex; margin: 0; padding: 0; }
+    nav li { margin: 0 15px; }
+    nav a { color: #fff; text-decoration: none; font-weight: 500; transition: color 0.3s; }
+    nav a:hover { color: #b2fab4; }
+
+    header {
+      background: linear-gradient(rgba(0,77,64,0.6), rgba(46,125,50,0.6)),
+        url('https://cdn.pixabay.com/photo/2018/08/06/08/01/hospital-3582381_1280.jpg') center/cover no-repeat;
+      color: white;
+      text-align: center;
+      padding: 120px 20px;
+    }
+    header h1 { font-size: 3em; margin-bottom: 10px; }
+    header p { font-size: 1.3em; }
+
+    section {
+      background-color: white;
+      width: 85%;
+      margin: 40px auto;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #00796b;
+      border-left: 6px solid #43a047;
+      padding-left: 12px;
+    }
+    .center-card, .doctor-card {
+      background: #e0f2f1;
+      border-radius: 12px;
+      padding: 15px;
+      margin: 10px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .center-card img, .doctor-card img { width: 50px; height: 50px; margin-right: 15px; }
+    .doctor-info { display: flex; align-items: center; }
+
+    button {
+      background: linear-gradient(to right, #00796b, #43a047);
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1em;
+      transition: all 0.3s ease;
+    }
+    button:hover { background: linear-gradient(to right, #004d40, #2e7d32); transform: scale(1.05); }
+
+    input, textarea, select {
+      width: 100%; padding: 10px; margin-top: 10px;
+      border-radius: 10px; border: 1px solid #ccc; background-color: #f9f9f9;
+    }
+
+    .emergency-btn {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: #d32f2f;
+      color: #fff;
+      border: none;
+      padding: 15px 20px;
+      border-radius: 50px;
+      font-size: 1em;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      cursor: pointer;
+      z-index: 999;
+    }
+
+    footer {
+      text-align: center;
+      background: linear-gradient(to right, #004d40, #1b5e20);
+      color: white;
+      padding: 25px;
+      margin-top: 60px;
+    }
+
+    /* 🌟 Hidden Chatbot Bottle */
+    #mystery-bottle {
+      position: fixed;
+      bottom: 100px;
+      right: 25px;
+      cursor: pointer;
+      width: 70px;
+      height: 70px;
+      background: url('https://cdn-icons-png.flaticon.com/512/3145/3145825.png') center/contain no-repeat;
+      filter: drop-shadow(0 0 8px #00e676);
+      animation: pulse 3s infinite ease-in-out;
+      z-index: 1000;
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+    @keyframes pulse {
+      0%,100%{filter:drop-shadow(0 0 5px #00e676);}
+      50%{filter:drop-shadow(0 0 15px #00c853);}
+    }
+
+    #chatbox {
+      display: none;
+      position: fixed;
+      bottom: 180px;
+      right: 40px;
+      width: 320px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+      overflow: hidden;
+      z-index: 999;
+    }
+    #chat-header {
+      background: linear-gradient(to right, #004d40, #2e7d32);
+      color: white;
+      padding: 12px;
+      font-weight: bold;
+      text-align: center;
+    }
+    #chat-messages {
+      padding: 10px;
+      height: 250px;
+      overflow-y: auto;
+      background: #e8f5e9;
+    }
+    #chat-input-area {
+      display: flex;
+      border-top: 1px solid #ccc;
+      padding: 8px;
+    }
+    #chat-input {
+      flex: 1;
+      border: none;
+      padding: 10px;
+      border-radius: 10px;
+      background: #f1f8e9;
+    }
+    #chat-input-area button {
+      background: #2e7d32;
+      border: none;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 8px;
+      margin-left: 8px;
+      cursor: pointer;
+    }
+
+    .user-message, .bot-message {
+      max-width: 85%;
+      padding: 8px 12px;
+      margin: 6px 0;
+      border-radius: 12px;
+      line-height: 1.4;
+    }
+    .user-message { background: #c8e6c9; margin-left: auto; }
+    .bot-message { background: #a5d6a7; color: #003300; }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <h2>🌾 RuralCareConnect</h2>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#centers">Centers</a></li>
+      <li><a href="#doctors">Doctors</a></li>
+      <li><a href="#help">Help</a></li>
+      <li><a href="#mission">Mission</a></li>
+    </ul>
+  </nav>
+
+  <header>
+    <h1>Bridging the Healthcare Gap</h1>
+    <p>Together, we bring quality healthcare to every rural doorstep 🌿</p>
+  </header>
+
+  <section id="about">
+    <h2>About the Problem</h2>
+    <p>Millions in rural areas face challenges in accessing quality healthcare due to limited hospitals, staff shortages, and low awareness.</p>
+  </section>
+
+  <section id="centers">
+    <h2>Find Nearby Healthcare Centers</h2>
+    <select id="region">
+      <option value="">--Select Region--</option>
+      <option value="north">North</option>
+      <option value="south">South</option>
+    </select>
+    <button onclick="findCenters()">🔍 Search</button>
+    <div id="centersResult" style="margin-top:20px;"></div>
+  </section>
+
+  <section id="doctors">
+    <h2>Contact Our Doctors</h2>
+    <div class="doctor-card"><div class="doctor-info"><img src="https://cdn-icons-png.flaticon.com/512/3774/3774299.png"><div><strong>Dr. Ananya Rao</strong><br>General Physician</div></div></div>
+  </section>
+
+  <section id="help">
+    <h2>Request for Medical Help</h2>
+    <form onsubmit="submitForm(event)">
+      <input type="text" id="name" placeholder="Full Name" required>
+      <input type="text" id="contact" placeholder="Contact" required>
+      <textarea id="issue" rows="3" placeholder="Describe your issue" required></textarea><br>
+      <button type="submit">Submit</button>
+    </form>
+    <p id="response"></p>
+  </section>
+
+  <button class="emergency-btn" onclick="alert('🚑 Emergency team dispatched!')">🚨 Emergency Help</button>
+
+  <!-- 💬 Hidden Chatbot -->
+  <div id="mystery-bottle" title="A mysterious glowing bottle..."></div>
+  <div id="chatbox">
+    <div id="chat-header">🤖 RuralCare Spirit</div>
+    <div id="chat-messages"></div>
+    <div id="chat-input-area">
+      <input type="text" id="chat-input" placeholder="Ask me anything..." />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <footer>© 2025 RuralCareConnect | Empowering Rural Health</footer>
+
+  <script>
+    function findCenters(){
+      const region=document.getElementById("region").value;
+      const result=document.getElementById("centersResult");
+      result.innerHTML="";
+      if(region==="north") result.innerHTML="<div class='center-card'>GreenLife Hospital - North</div>";
+      else if(region==="south") result.innerHTML="<div class='center-card'>Sunrise Clinic - South</div>";
+      else result.innerHTML="⚠️ Please select a region.";
+    }
+
+    function submitForm(e){
+      e.preventDefault();
+      const name=document.getElementById("name").value;
+      const contact=document.getElementById("contact").value;
+      const response=document.getElementById("response");
+      response.textContent=`✅ Thank you ${name}, our team will contact you at ${contact}.`;
+      e.target.reset();
+    }
+
+    const bottle=document.getElementById("mystery-bottle");
+    const chatbox=document.getElementById("chatbox");
+    const chatMessages=document.getElementById("chat-messages");
+
+    bottle.addEventListener("click",()=>{
+      chatbox.style.display=chatbox.style.display==="block"?"none":"block";
+      if(chatMessages.innerHTML===""){
+        addMessage("bot","✨ You found the hidden spirit! How can I help you?");
+        speak("You found the hidden spirit! How can I help you?");
+      }
+    });
+
+    function sendMessage(){
+      const input=document.getElementById("chat-input");
+      const msg=input.value.trim();
+      if(!msg)return;
+      addMessage("user",msg);
+      input.value="";
+      setTimeout(()=>{
+        const reply=getReply(msg);
+        addMessage("bot",reply);
+        speak(reply);
+      },600);
+    }
+
+    function getReply(msg){
+      msg=msg.toLowerCase();
+      if(msg.includes("hello")||msg.includes("hi")) return "👋 Hello there! How are you feeling today?";
+      if(msg.includes("help")) return "💚 I can connect you to nearby healthcare support or answer simple health queries.";
+      if(msg.includes("doctor")) return "🩺 You can reach our doctors in the 'Contact Our Doctors' section above.";
+      if(msg.includes("thanks")) return "😊 You’re welcome! Take care and stay healthy.";
+      return "🤔 I’m not sure, but I’ll keep learning to assist you better.";
+    }
+
+    function addMessage(type,text){
+      const msg=document.createElement("div");
+      msg.className=type+"-message";
+      msg.textContent=text;
+      chatMessages.appendChild(msg);
+      chatMessages.scrollTop=chatMessages.scrollHeight;
+    }
+
+    function speak(text){
+      const utter=new SpeechSynthesisUtterance(text);
+      utter.rate=1;
+      utter.pitch=1;
+      speechSynthesis.speak(utter);
+    }
+  </script>
+</body>
+</html>
